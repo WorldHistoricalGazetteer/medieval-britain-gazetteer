@@ -39,13 +39,8 @@
 <main>
   <section id="panel" aria-label="Search">
     <form id="form" role="search" onsubmit="return false">
-      <label class="vh" for="q">Search the indexes</label>
-      <input id="q" type="search" placeholder="A place or person, in any spelling" autocomplete="off" spellcheck="false">
-      <div id="tabs" role="tablist" aria-label="What to search">
-        <button type="button" role="tab" data-tab="place" title="Each place counted once, however many spellings it has">Places <b></b></button>
-        <button type="button" role="tab" data-tab="person" title="Entries in the indexes. One person may have several">Entries for people <b></b></button>
-        <button type="button" role="tab" data-tab="entry">All entries <b></b></button>
-      </div>
+      <label class="vh" for="q">Search for a place</label>
+      <input id="q" type="search" placeholder="A place, in any spelling" autocomplete="off" spellcheck="false">
       <div id="filters">
         <label>County <select id="county"><option value="">Any</option></select></label>
         <label>Topic <select id="topic"><option value="">Any</option></select></label>
@@ -70,6 +65,7 @@
   <h2>About this gazetteer</h2>
   <p>How were the places of medieval Britain spelt, in which records, and where are they? This gazetteer brings together place-names from an Anglo-Saxon charter of 604 to the end of the Middle Ages, about 1500. Later sources are here as a bridge: surveys, maps, church lists and gazetteers from the 16th century to the 1840s, whose spellings lead from the medieval names to the modern ones. Entries later than 1500 in the rolls and court records are kept too.</p>
   <p>Its names come from Anglo-Saxon charters, Domesday Book, surveys for tax and for the Church, the rolls of kings and popes, court records, deeds, monastery cartularies and bishops’ registers. <button type="button" class="link" data-open="sources-d">See the sources</button>.</p>
+  <p>To make it, computers have read <span data-n="read.rolls"></span> entries in the printed indexes of <span class="nvol"></span> volumes of the royal and papal rolls, <span data-n="read.people"></span> of them for people, and <span data-n="read.books"></span> more in the indexes of <span data-n="read.nbooks"></span> other books. Only what concerns places is shown here. People appear under the places where they lived, worked or held office.</p>
   <p>Britain here is the island: England, Scotland and Wales. Ireland is outside it, but the Irish places named in the records are listed too.</p>
   <p><strong>This is a beta version.</strong> More sources are still being added, and entries may change. It awaits detailed date attestations from the <a href="https://readingtherolls.com">Reading the Rolls</a> project, which will tie spellings to the dates of the records that use them.</p>
   <p>It is a project of the <a href="https://whgazetteer.org">World Historical Gazetteer</a> (WHG), and will in due course be indexed there, so that everything in it will be available through WHG’s usual APIs.</p>
@@ -109,7 +105,7 @@
   <p>Many places are in more than one source. A program sets them side by side where they are probably the same, and each place shows which sources name it. For places in Wales we also show old spellings from the List of Historic Place Names of Wales, kept apart from those of the rolls.</p>
   <h3>The royal and papal rolls, volume by volume</h3>
   <div id="volumes"></div>
-  <p>There are 225 volumes in these series. Nine have no index of their own, because another volume indexes them. For 21 we have no usable copy or no index yet.</p>
+  <p>There are 225 volumes in the series of rolls. Nine have no index of their own, because another volume indexes them. For 21 we have no usable copy or no index yet.</p>
   <form method="dialog"><button>Close</button></form>
 </dialog>
 <dialog id="using" class="topic" aria-label="How to use it">
@@ -117,7 +113,7 @@
   <h2>How to use it</h2>
   <ul>
     <li><strong>Search</strong> takes a modern name or any old spelling. Choose a county, a topic or a source to narrow the list. The Volume list offers each volume of the royal and papal rolls, and each of the other sources.</li>
-    <li><strong>What the numbers count.</strong> <em>Places</em> counts places, not spellings: a place is counted once however many spellings and sources it has, just as the list shows it. <em>Entries for people</em> and <em>All entries</em> count entries in the printed indexes of the royal and papal rolls. One person may have several entries, because we have not tried to tell people of the same name apart.</li>
+    <li><strong>What the numbers count.</strong> <em>Places</em> counts places, not spellings: a place is counted once however many spellings and sources it has, just as the list shows it.</li>
     <li><strong>Sounds like</strong> finds places with a name or old spelling that sounds like what you type: Kaumbrigge finds Cambridge. It runs inside your browser, and nothing you type is sent anywhere. In a test of 1,000 old spellings, the right place was among the first ten 84 times in 100. Expect some guesses that are quite different.</li>
     <li><strong>The map</strong> changes as you zoom. Zoomed out, it is a heatmap of how often the sources name places there, which is not how big or important they were. Closer in, a numbered circle stands for that many places: click it to fan them out. Closest, every place has its own point and name. The bigger the point, the more often the sources name the place. Point at one to see how many mentions it has.</li>
     <li><strong>Links to the evidence.</strong> Index entries, lines of 1316, charters, and the pages of the Pipe Rolls, King John’s rolls and the Welsh surveys link to the scanned page, and lines of 1291 and 1535 to <a href="https://docuracy.github.io/parochiae/">Parochiae</a>, a spatial history of the church. Domesday entries give the folio.</li>
@@ -142,7 +138,7 @@
     <li><strong>Points</strong> are suggestions. A program matched each name within its county, and compared sources where it could: each place says whether they agree. The hundred shown is that of 1086, worked out from the point, and many had changed by the 13th century.</li>
     <li><strong>One place or two?</strong> The indexes’ places are grouped by modern name and county, so two places of one name in a county may be joined, and one place may be split. Where two names are alike in spelling and sound, a program shows them together and gives the reason: Abbey Foregate and Abbey Forgate.</li>
     <li><strong>Divided names.</strong> The rolls often say only “Gaddesden”, where there is now a Great and a Little Gaddesden. Such a place gets no point of its own. Open it to see the places it may be, ringed on the map.</li>
-    <li><strong>People</strong> are index entries, taken apart into name, office, occupation, relatives and places. Two people of the same name are not told apart. Places named with them, as in “parson of Aldebury”, are matched by a program: in a test it chose the right one about 96 times in 100.</li>
+    <li><strong>People</strong> are listed only under a place that the index ties them to, as in “parson of Aldebury” or “citizen of London”. The place is matched by a program: in a test it chose the right one about 96 times in 100. Two people of the same name are not told apart.</li>
   </ul>
   <h3>What it does not have</h3>
   <ul>
