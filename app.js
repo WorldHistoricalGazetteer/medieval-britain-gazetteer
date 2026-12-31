@@ -90,7 +90,7 @@ function legend(){const z=map.getZoom();document.body.dataset.show=few||z>=Z2?'p
 /* ---- data (what each file holds is said at the top of build.py) ---- */
 const files=new Map();      // the last 600 files asked for
 function get(f,h){const u=`data/${f}.json`+(h?'?v='+h:'');let r=files.get(u);files.delete(u);
-  r??=fetch(u,h?{}:{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error(f+' '+r.status);return r.json()}).catch(e=>{files.delete(u);throw e});
+  const ask=()=>fetch(u,h?{}:{cache:'no-cache'}); r??=ask().catch(()=>new Promise(o=>setTimeout(o,700)).then(ask)).then(r=>{if(!r.ok)throw Error(f+' '+r.status);return r.json()}).catch(e=>{files.delete(u);throw e});
   files.set(u,r); if(files.size>600)files.delete(files.keys().next().value); return r}
 const A64='0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz-_',C64=new Uint8Array(128);[...A64].forEach((c,i)=>C64[c.charCodeAt(0)]=i);
 function nums(s,f){for(let j=0,n=0,b=1;j<s.length;j++){const c=C64[s.charCodeAt(j)];n+=(c&31)*b;if(c>31)b*=32;else{f(n);n=0;b=1}}}
