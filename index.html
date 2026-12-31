@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Medieval Britain Gazetteer: more than a thousand years of place-names</title>
+<meta name="description" content="How about 100,000 places of medieval Britain were spelt between 604 and 1500, and where they are today. From Anglo-Saxon charters, Domesday Book, royal and papal rolls, court records, deeds, cartularies and bishops’ registers. Search them on a map.">
+<link rel="canonical" href="https://worldhistoricalgazetteer.github.io/medieval-britain-gazetteer-site/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Medieval Britain Gazetteer"><meta property="og:title" content="Medieval Britain Gazetteer">
+<meta property="og:description" content="How about 100,000 places of medieval Britain were spelt between 604 and 1500, and where they are today. From Anglo-Saxon charters, Domesday Book, royal and papal rolls, court records, deeds, cartularies and bishops’ registers. Search them on a map.">
+<meta property="og:url" content="https://worldhistoricalgazetteer.github.io/medieval-britain-gazetteer-site/"><meta property="og:image" content="https://worldhistoricalgazetteer.github.io/medieval-britain-gazetteer-site/share.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="The title of the gazetteer beside its map of medieval places"><meta property="og:locale" content="en_GB">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+ {"@type":"WebSite","@id":"https://worldhistoricalgazetteer.github.io/medieval-britain-gazetteer-site/#site","url":"https://worldhistoricalgazetteer.github.io/medieval-britain-gazetteer-site/","name":"Medieval Britain Gazetteer","inLanguage":"en-GB","publisher":{"@id":"https://whgazetteer.org/#org"}},
+ {"@type":"Organization","@id":"https://whgazetteer.org/#org","name":"World Historical Gazetteer","url":"https://whgazetteer.org/"},
+ {"@type":"Dataset","@id":"https://worldhistoricalgazetteer.github.io/medieval-britain-gazetteer-site/#dataset","url":"https://worldhistoricalgazetteer.github.io/medieval-britain-gazetteer-site/","name":"Medieval Britain Gazetteer","version":"0.1.0-beta","image":"https://worldhistoricalgazetteer.github.io/medieval-britain-gazetteer-site/share.png",
+  "description":"Place-names of medieval Britain with their old spellings, sources and suggested map points: about 100,000 places named between 604 and 1500 in Anglo-Saxon charters, Domesday Book, the Taxatio of 1291, the Nomina Villarum of 1316, the Pipe Rolls of 1130 to 1242, the English Place-Name Survey, the printed indexes of royal and papal records, feet of fines, inquisitions, court rolls, deeds, cartularies and bishops’ registers. A beta version, awaiting detailed date attestations from the Reading the Rolls project. The rows from the Taxatio, the Valor Ecclesiasticus, the later church lists and the English Place-Name Survey are CC BY-NC 4.0.",
+  "keywords":["historical gazetteer","place-names","medieval England","medieval Wales","Anglo-Saxon charters","Domesday Book","Taxatio Ecclesiastica","Nomina Villarum","Pipe Rolls","Book of Fees","Patent Rolls","Close Rolls","Inquisitions Post Mortem","feet of fines","Curia Regis Rolls","cartularies","bishops’ registers","toponyms"],
+  "temporalCoverage":"0604/1500","spatialCoverage":{"@type":"Place","name":"Great Britain","geo":{"@type":"GeoShape","box":"49.8 -8.7 60.9 1.9"}},
+  "license":"https://creativecommons.org/licenses/by/4.0/","isAccessibleForFree":true,"inLanguage":["en","la"],
+  "creator":{"@type":"Person","name":"Stephen Gadd","identifier":"https://orcid.org/0000-0003-3060-0181","sameAs":"https://orcid.org/0000-0003-3060-0181"},
+  "publisher":{"@id":"https://whgazetteer.org/#org"},"sponsor":{"@type":"Organization","name":"Institute for Spatial History Innovation, University of Pittsburgh","url":"https://www.ishi.pitt.edu/"}}]}
+</script>
+<link rel="icon" href="favicon.ico" sizes="32x32"><link rel="icon" href="logo.svg" type="image/svg+xml" sizes="any"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="manifest" href="site.webmanifest">
+<link rel="stylesheet" href="vendor/maplibre-gl.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <img class="logo" src="logo.svg" width="46" height="46" alt="">
+  <div class="mast">
+    <h1>Medieval Britain Gazetteer</h1><span class="ver" title="A beta version: more sources are being added, and the content may change"><b>version</b><i>0.1.0-beta</i></span>
+    <p class="by">England, Scotland and Wales. A <a href="https://whgazetteer.org">World Historical Gazetteer</a> project</p>
+  </div>
+  <p class="demo"><strong>Place-names of medieval Britain, 604 to 1500</strong>, as spelt in Anglo-Saxon charters, Domesday Book, tax and church surveys, the rolls of kings and popes, court records, deeds, cartularies and bishops’ registers. Later maps, lists and gazetteers link them to their modern spellings.</p>
+  <nav><button type="button" class="link" data-open="about">About</button> <button type="button" class="link" data-open="sources-d">Sources</button> <button type="button" class="link" data-open="using">How to use it</button> <button type="button" class="link" data-open="trust">How reliable is it?</button> <button type="button" class="link" data-open="credits">Credits</button> <a href="places/">Places by county</a></nav>
+</header>
+<main>
+  <section id="panel" aria-label="Search">
+    <form id="form" role="search" onsubmit="return false">
+      <label class="vh" for="q">Search the indexes</label>
+      <input id="q" type="search" placeholder="A place or person, in any spelling" autocomplete="off" spellcheck="false">
+      <div id="tabs" role="tablist" aria-label="What to search">
+        <button type="button" role="tab" data-tab="place" title="Each place counted once, however many spellings it has">Places <b></b></button>
+        <button type="button" role="tab" data-tab="person" title="Entries in the indexes. One person may have several">Entries for people <b></b></button>
+        <button type="button" role="tab" data-tab="entry">All entries <b></b></button>
+      </div>
+      <div id="filters">
+        <label>County <select id="county"><option value="">Any</option></select></label>
+        <label>Topic <select id="topic"><option value="">Any</option></select></label>
+        <label>Volume <select id="vol"><option value="">All</option></select></label>
+        <label class="check"><input type="checkbox" id="sound"> Sounds like <small id="sound-mb"></small></label>
+        <label class="check"><input type="checkbox" id="inview"> Only places in the map view</label>
+      </div>
+    </form>
+    <p id="count" role="status">Loading the indexes…</p>
+    <div id="results"></div>
+  </section>
+  <section id="mapwrap" aria-label="Map">
+    <div id="map"></div>
+    <fieldset id="bases"><legend>Base map</legend></fieldset>
+    <p id="notice" role="status" hidden></p>
+  </section>
+</main>
+<footer>Supported by the <a href="https://www.ishi.pitt.edu/">Institute for Spatial History Innovation</a>, University of Pittsburgh. Facilitated by the <a href="https://pelagios.org">Pelagios Network</a>. Awaiting date attestations from <a href="https://readingtherolls.com">Reading the Rolls</a>.</footer>
+<noscript><p>The map and search need JavaScript. Without it you can still read the <a href="places/">places by county</a>.</p></noscript>
+<dialog id="about" class="topic" aria-label="About this gazetteer">
+  <p class="topics"><button type="button" class="link" data-open="about" aria-current="true">About</button> <button type="button" class="link" data-open="sources-d">Sources</button> <button type="button" class="link" data-open="using">How to use it</button> <button type="button" class="link" data-open="trust">How reliable is it?</button> <button type="button" class="link" data-open="credits">Credits and licences</button></p>
+  <h2>About this gazetteer</h2>
+  <p>How were the places of medieval Britain spelt, in which records, and where are they? This gazetteer brings together place-names from an Anglo-Saxon charter of 604 to the end of the Middle Ages, about 1500. Later sources are here as a bridge: surveys, maps, church lists and gazetteers from the 16th century to the 1840s, whose spellings lead from the medieval names to the modern ones. Entries later than 1500 in the rolls and court records are kept too.</p>
+  <p>Its names come from Anglo-Saxon charters, Domesday Book, surveys for tax and for the Church, the rolls of kings and popes, court records, deeds, monastery cartularies and bishops’ registers. <button type="button" class="link" data-open="sources-d">See the sources</button>.</p>
+  <p>Britain here is the island: England, Scotland and Wales. Ireland is outside it, but the Irish places named in the records are listed too.</p>
+  <p><strong>This is a beta version.</strong> More sources are still being added, and entries may change. It awaits detailed date attestations from the <a href="https://readingtherolls.com">Reading the Rolls</a> project, which will tie spellings to the dates of the records that use them.</p>
+  <p>It is a project of the <a href="https://whgazetteer.org">World Historical Gazetteer</a> (WHG), and will in due course be indexed there, so that everything in it will be available through WHG’s usual APIs.</p>
+  <p>Stephen Gadd designed and directed the work. The reading and matching were done by machine under that direction and tested on samples. Points on the map are suggestions, each with its reason. <button type="button" class="link" data-open="trust">See how reliable it is</button>.</p>
+  <form method="dialog"><button>Close</button></form>
+</dialog>
+<dialog id="sources-d" class="topic" aria-label="Sources">
+  <p class="topics"><button type="button" class="link" data-open="about">About</button> <button type="button" class="link" data-open="sources-d" aria-current="true">Sources</button> <button type="button" class="link" data-open="using">How to use it</button> <button type="button" class="link" data-open="trust">How reliable is it?</button> <button type="button" class="link" data-open="credits">Credits and licences</button></p>
+  <h2>Sources</h2>
+  <table id="sources">
+    <thead><tr><th>Source</th><th>Date</th><th>Places</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Royal and papal records</strong>: the main printed indexes of <span class="nvol"></span> volumes, listed below. They include the <strong>Book of Fees</strong>, lists of who held land of the king from 1198 to 1293</td><td id="years"></td><td data-n="rolls"></td></tr>
+      <tr><td><strong>Domesday Book</strong>: King William’s survey, from the edition of 1783</td><td>1086</td><td data-n="domesday"></td></tr>
+      <tr><td><strong>The Taxatio</strong>: a valuation of churches and church lands, from the edition of 1802, as <a href="https://docuracy.github.io/parochiae/taxatio-1291.html">read and placed</a> in <a href="https://docuracy.github.io/parochiae/">Parochiae</a>, Stephen Gadd’s spatial history of the church in England and Wales</td><td>1291</td><td data-n="taxatio"></td></tr>
+      <tr><td><strong>Anglo-Saxon charters</strong>: grants of land, from the index of places in Kemble’s <em>Codex Diplomaticus</em> (1839 to 1848)</td><td>604 to 1066</td><td data-n="charters"></td></tr>
+      <tr><td><strong>The Pipe Rolls</strong>: the king’s yearly accounts, from the indexes of 41 rolls</td><td>1130 to 1242</td><td data-n="pipe"></td></tr>
+      <tr><td><strong>The rolls of King John</strong>: Patent, Close, Charter, Liberate, Fine and Norman Rolls, from the indexes of seven volumes of the Record Commission (1833 to 1844). The Close Rolls run on to 1227</td><td>1199 to 1227</td><td data-n="john"></td></tr>
+      <tr><td><strong>Surveys of Welsh lordships</strong>: Bromfield and Yale (1315), the Black Book of St Davids (1326), Denbigh (1334) and the Record of Caernarvon (1282 to 1500)</td><td>1282 to 1500</td><td data-n="wales"></td></tr>
+      <tr><td><strong>Court, land and church records</strong>, from printed indexes that often give the modern name beside the old:
+        <ul>
+          <li><strong>Land:</strong> feet of fines for many counties, from 1182; county inquisitions post mortem; the Ancient Deeds; and the charters and rolls of the British Museum</li>
+          <li><strong>Courts:</strong> Curia Regis Rolls, <em>Placitorum Abbreviatio</em>, assize, coroners’ and manor court rolls, and the Exchequer of the Jews</li>
+          <li><strong>Government and tax:</strong> Fine Rolls of Henry III, Chancery Warrants and lay subsidies</li>
+          <li><strong>The Church:</strong> monastery cartularies and bishops’ registers</li>
+          <li><strong>Counties and Wales:</strong> the record societies of Bedfordshire, Somerset, Staffordshire and Yorkshire among others, and the Acts of Welsh Rulers</li>
+        </ul></td><td>1066 to 1800</td><td data-n="books"></td></tr>
+      <tr><td><strong>The Valor Ecclesiasticus</strong>: Henry VIII’s valuation of every church living and religious house, as read and placed in <a href="https://docuracy.github.io/parochiae/valor-1535.html">Parochiae</a>. The names are those of the printed edition</td><td>1535</td><td data-n="valor"></td></tr>
+      <tr><td><strong>Early maps and place lists</strong>, a bridge from the old spellings to the modern: Saxton’s county maps (1574 to 1578), the tables in Speed’s <em>Theatre of the Empire of Great Britaine</em> (1611), <em>Villare Anglicum</em> (1656) and Adams’s <em>Index Villaris</em> (1680)</td><td>1574 to 1680</td><td data-n="lists"></td></tr>
+      <tr><td><strong>The English Place-Name Survey</strong>: the county volumes of the English Place-Name Society, as data by the <a href="https://worldhistoricalgazetteer.github.io/epns/">DEEP</a> project. It gives each spelling its date and source. It does not cover every county of England, nor Wales. Forms first recorded after 1800 are left out</td><td>679 to 1800</td><td data-n="deep"></td></tr>
+      <tr><td><strong>Later church lists</strong>, another bridge to the modern spellings: Ecton’s <em>Thesaurus</em> (1763), Bacon’s <em>Liber Regis</em> (1786), and parish names of 1563 to 1717 from modern editions of church returns</td><td>1563 to 1786</td><td data-n="parishes"></td></tr>
+      <tr><td><strong>Lewis’s <em>Topographical Dictionaries</em></strong> of England (1848) and Wales (1849), the last link of the bridge: his names for places that the older sources name, and where they lie</td><td>1848 to 1849</td><td data-n="lewis"></td></tr>
+      <tr><td><strong>The Nomina Villarum</strong>: a list of vills and their lords in 29 counties, from <em>Feudal Aids</em> (1899 to 1920)</td><td>1316</td><td data-n="nomina"></td></tr>
+    </tbody>
+  </table>
+  <p>Many places are in more than one source. A program sets them side by side where they are probably the same, and each place shows which sources name it. For places in Wales we also show old spellings from the List of Historic Place Names of Wales, kept apart from those of the rolls.</p>
+  <h3>The royal and papal rolls, volume by volume</h3>
+  <div id="volumes"></div>
+  <p>There are 225 volumes in these series. Nine have no index of their own, because another volume indexes them. For 21 we have no usable copy or no index yet.</p>
+  <form method="dialog"><button>Close</button></form>
+</dialog>
+<dialog id="using" class="topic" aria-label="How to use it">
+  <p class="topics"><button type="button" class="link" data-open="about">About</button> <button type="button" class="link" data-open="sources-d">Sources</button> <button type="button" class="link" data-open="using" aria-current="true">How to use it</button> <button type="button" class="link" data-open="trust">How reliable is it?</button> <button type="button" class="link" data-open="credits">Credits and licences</button></p>
+  <h2>How to use it</h2>
+  <ul>
+    <li><strong>Search</strong> takes a modern name or any old spelling. Choose a county, a topic or a source to narrow the list. The Volume list offers each volume of the royal and papal rolls, and each of the other sources.</li>
+    <li><strong>What the numbers count.</strong> <em>Places</em> counts places, not spellings: a place is counted once however many spellings and sources it has, just as the list shows it. <em>Entries for people</em> and <em>All entries</em> count entries in the printed indexes of the royal and papal rolls. One person may have several entries, because we have not tried to tell people of the same name apart.</li>
+    <li><strong>Sounds like</strong> finds places with a name or old spelling that sounds like what you type: Kaumbrigge finds Cambridge. It runs inside your browser, and nothing you type is sent anywhere. In a test of 1,000 old spellings, the right place was among the first ten 84 times in 100. Expect some guesses that are quite different.</li>
+    <li><strong>The map</strong> changes as you zoom. Zoomed out, it is a heatmap of how often the sources name places there, which is not how big or important they were. Closer in, a numbered circle stands for that many places: click it to fan them out. Closest, every place has its own point and name. The bigger the point, the more often the sources name the place. Point at one to see how many mentions it has.</li>
+    <li><strong>Links to the evidence.</strong> Index entries, lines of 1316, charters, and the pages of the Pipe Rolls, King John’s rolls and the Welsh surveys link to the scanned page, and lines of 1291 and 1535 to <a href="https://docuracy.github.io/parochiae/">Parochiae</a>, a spatial history of the church. Domesday entries give the folio.</li>
+  </ul>
+  <form method="dialog"><button>Close</button></form>
+</dialog>
+<dialog id="trust" class="topic" aria-label="How reliable is it?">
+  <p class="topics"><button type="button" class="link" data-open="about">About</button> <button type="button" class="link" data-open="sources-d">Sources</button> <button type="button" class="link" data-open="using">How to use it</button> <button type="button" class="link" data-open="trust" aria-current="true">How reliable is it?</button> <button type="button" class="link" data-open="credits">Credits and licences</button></p>
+  <h2>How reliable is it?</h2>
+  <ul>
+    <li><strong>The indexes</strong> were read by three computer models, from two scans where two could be had. Where they disagreed, Claude looked at the page and chose. About one volume in ten was tested against a separate reading of some of its pages: about two words in a thousand were wrong, and seven in the worst volume. (That leaves out one test spoiled by its own sample.) About one place in twenty had something wrong in its name, spellings, county or page numbers.</li>
+    <li><strong>Domesday Book.</strong> Spellings keep the printer’s capitals, with V for U. About 9 in 10 of the newly placed “probable” places, and 7 in 10 of the “possible” ones, agreed with an independent list.</li>
+    <li><strong>The Book of Fees.</strong> Most of its pages carry the year of the document, so its entries say which years their pages belong to. Pages headed “Various dates”, “Uncertain dates” or “Appendix” have none.</li>
+    <li><strong>The Taxatio.</strong> A program picked the old spelling out of each line. In a sample of 300, about one in a hundred was wrong. About one line in three gives no spelling. Some lists were printed twice, so the number of lines is no measure of size.</li>
+    <li><strong>The Nomina Villarum.</strong> On 16 test pages, 7 of 484 places were missed, and 14 of 483 lines had a wrong name or were not a place. In another test, 87 of 90 “probable” modern places were right, and 77 of 90 “possible” ones. Where none was found, the place stands under its spelling of 1316. Lords are left out, because about one line in five had them wrong.</li>
+    <li><strong>Anglo-Saxon charters.</strong> The modern places are those John Kemble named in 1848, where a map has them in the county he gives. They are a starting point: later scholars have corrected many. Some charters are later copies or forgeries; where Kemble doubted one, its line says so. The dates are his. The <a href="https://esawyer.robinson.cam.ac.uk/">Electronic Sawyer</a> has better ones.</li>
+    <li><strong>The Pipe Rolls.</strong> The editors name places only from 1187 on. In earlier rolls a place is given where later editors name the same spelling in the same county: “probable”, and right about 98 times in 100 when tested. Where the county has several places of such a name, or only the spelling and county fit, it is “possible”, and about one in four may be wrong. About half the names were not placed, and are not shown. The year is that of the roll.</li>
+    <li><strong>The rolls of King John.</strong> A place is “probable” where the index names it, or where editors of other rolls name the same spelling in the same county. In a test the second way was right about 98 times in 100. Where only the spelling and county fit, or only the spelling, it is “possible”. Many names were not placed, and are not shown. The marks of abbreviation in these books are often lost.</li>
+    <li><strong>The Welsh surveys.</strong> Their indexes give no modern names, except Bromfield’s. A place is shown where one place in the counties surveyed has the same name or was once spelt so, and is only “possible”. Family holdings, called gavells and weles, are left out.</li>
+    <li><strong>Court, land and church records.</strong> A place is “probable” where the index gives its modern name, and its county or that of the book; or where the index or the editors of other rolls send the same spelling there. When the modern name was hidden from the program, the place it chose was right about 97 times in 100. A bare name that may be a person’s is only “possible”. An index lists a place’s spellings together, without saying which page has which.</li>
+    <li><strong>One source is not proof of another.</strong> Our places were matched to the map without using Domesday Book, the Taxatio, the Nomina Villarum, the Pipe Rolls, the charters, King John’s rolls, the Welsh surveys or the court, land and church records. Some of their places were found with the help of the rolls’ spellings. Those say so, and do not count as support.</li>
+    <li><strong>Points</strong> are suggestions. A program matched each name within its county, and compared sources where it could: each place says whether they agree. The hundred shown is that of 1086, worked out from the point, and many had changed by the 13th century.</li>
+    <li><strong>One place or two?</strong> The indexes’ places are grouped by modern name and county, so two places of one name in a county may be joined, and one place may be split. Where two names are alike in spelling and sound, a program shows them together and gives the reason: Abbey Foregate and Abbey Forgate.</li>
+    <li><strong>Divided names.</strong> The rolls often say only “Gaddesden”, where there is now a Great and a Little Gaddesden. Such a place gets no point of its own. Open it to see the places it may be, ringed on the map.</li>
+    <li><strong>People</strong> are index entries, taken apart into name, office, occupation, relatives and places. Two people of the same name are not told apart. Places named with them, as in “parson of Aldebury”, are matched by a program: in a test it chose the right one about 96 times in 100.</li>
+  </ul>
+  <h3>What it does not have</h3>
+  <ul>
+    <li><strong>The records themselves.</strong> Only their indexes are searched. Most grants of markets, for example, appear only in the calendars’ text.</li>
+    <li><strong>Exact dates.</strong> An index entry is dated only by the years its volume covers. Closer dates are to come from <a href="https://readingtherolls.com">Reading the Rolls</a>.</li>
+    <li><strong>An API.</strong> That will come with indexing in the World Historical Gazetteer.</li>
+    <li><strong>Some counties in 1316.</strong> The other counties have no return in <em>Feudal Aids</em> that we could use, and some of the 29 are incomplete.</li>
+  </ul>
+  <form method="dialog"><button>Close</button></form>
+</dialog>
+<dialog id="credits" class="topic" aria-label="Credits and licences">
+  <p class="topics"><button type="button" class="link" data-open="about">About</button> <button type="button" class="link" data-open="sources-d">Sources</button> <button type="button" class="link" data-open="using">How to use it</button> <button type="button" class="link" data-open="trust">How reliable is it?</button> <button type="button" class="link" data-open="credits" aria-current="true">Credits and licences</button></p>
+  <h2>Credits and licences</h2>
+  <h3>Support and thanks</h3>
+  <p>The gazetteer is supported by the <a href="https://www.ishi.pitt.edu/">Institute for Spatial History Innovation (ISHI)</a> at the University of Pittsburgh, and facilitated by the <a href="https://pelagios.org">Pelagios Network</a>.</p>
+  <p>The heavy computation ran on the GPU and SMP clusters at the University of Pittsburgh Center for Research Computing and Data (<a href="https://scicrunch.org/resolver/RRID:SCR_022735">RRID:SCR_022735</a>), supported by NIH award S10OD028483 and NSF award OAC-2117681.</p>
+  <h3>Licences and origins</h3>
+  <ul>
+    <li><strong>This gazetteer</strong>, except as below: CC BY 4.0. Scans: <span id="scans">Internet Archive</span>.</li>
+    <li><strong>The Taxatio:</strong> Stephen Gadd, <a href="https://github.com/docuracy/parochiae">Parochiae</a>, <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a>. Its spellings and places may not be used commercially.</li>
+    <li><strong>The Valor Ecclesiasticus:</strong> Stephen Gadd, <a href="https://github.com/docuracy/parochiae">Parochiae</a>, <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a>. Its spellings and places may not be used commercially.</li>
+    <li><strong>Early maps and place lists:</strong> Saxton’s maps from <a href="https://github.com/docuracy/ViaeRegiae">Viae Regiae</a>, transcribed by its volunteers (CC BY 4.0); <a href="https://github.com/docuracy/IndexVillaris1680">Index Villaris</a>, Stephen Gadd (CC BY 4.0); Speed and Villare Anglicum from the texts of the <a href="https://textcreationpartnership.org">Text Creation Partnership</a>, free of rights.</li>
+    <li><strong>Domesday Book:</strong> from the edition by A. Farley (1783), out of copyright. Names were identified with the help of old county editions and the English Place-Name Survey. Some points are from OS Open Names. Contains OS data © Crown copyright and database right 2026, under the <a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/">Open Government Licence 3.0</a>.</li>
+    <li><strong>Anglo-Saxon charters:</strong> our own reading of Kemble’s index and lists, out of copyright.</li>
+    <li><strong>The Pipe Rolls:</strong> our own reading of the indexes printed by the Pipe Roll Society.</li>
+    <li><strong>The rolls of King John and the Welsh surveys:</strong> our own reading of the printed indexes. Some points in Wales are from the List of Historic Place Names of Wales, © RCAHMW, under the Open Government Licence 3.0.</li>
+    <li><strong>Court, land and church records:</strong> our own reading of the printed indexes. We give names, dates and page or document numbers, and none of the books’ text.</li>
+    <li><strong>The Nomina Villarum:</strong> our own reading of <em>Inquisitions and Assessments relating to Feudal Aids</em>, volumes 1 to 6, out of copyright.</li>
+    <li><strong>Welsh names:</strong> contains data from the <a href="https://historicplacenames.rcahmw.gov.uk">List of Historic Place Names of Wales</a>, © Royal Commission on the Ancient and Historical Monuments of Wales (RCAHMW), licensed under the Open Government Licence 3.0.</li>
+    <li><strong>Points:</strong> <a href="https://docuracy.github.io/CAMPOP-Places/">CAMPOP Places</a> (CC BY 4.0), the Welsh list, and labels on the six-inch Ordnance Survey maps, from the GB1900 project’s raw file (CC0). Labels were sorted by county with data from the <a href="https://county-borders.co.uk">Historic County Borders Project</a>, and by parish through the <a href="https://whgazetteer.org">World Historical Gazetteer</a>.</li>
+    <li><strong>English Place-Name Survey:</strong> English Place-Name Society, digitised by the <a href="https://worldhistoricalgazetteer.github.io/epns/">DEEP</a> project and published by Jisc, <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a>. Its spellings and dates may not be used commercially. We also consulted it to choose between places. None of our points is taken from it.</li>
+    <li><strong>Later church lists:</strong> John Ecton, <em>Thesaurus Rerum Ecclesiasticarum</em> (1763), and John Bacon, <em>Liber Regis</em> (1786): reading and links to parishes by Stephen Gadd, <a href="https://github.com/docuracy/parochiae">Parochiae</a>, CC BY-NC 4.0, made by machine and not all checked. The other spellings are from church returns and visitations of 1563 to 1717, by way of modern editions, among them Foster, <em>State of the Church</em> (1926); Gray on the Welsh returns of 1563; Wade-Evans, <em>Parochiale Wallicanum</em> (1911); Raines, <em>Notitia Cestriensis</em>; Thomas, <em>History of the Diocese of St Asaph</em> (1874); and Batcock, <em>The Ruined and Disused Churches of Norfolk</em> (1991). Matched to parishes by Parochiae.</li>
+    <li><strong>Lewis:</strong> Samuel Lewis, <em>A Topographical Dictionary of England</em> (7th edition, 1848) and <em>of Wales</em> (4th edition, 1849), by way of <a href="https://www.british-history.ac.uk/">British History Online</a>. Only names and places are taken, not his text. The entries were placed by Stephen Gadd’s <a href="https://docuracy.github.io/markets/lewis.html">map of Lewis</a>: Wales was checked entry by entry, England for the most part only by program. Some of its points are from <strong>OS Open Names</strong>: contains OS data © Crown copyright and database right 2026, Open Government Licence 3.0.</li>
+    <li><strong>Hundreds of 1086:</strong> S. Brookes, <a href="https://doi.org/10.5284/1058999">Domesday Shires and Hundreds of England</a> (Archaeology Data Service, 2020), CC BY 4.0.</li>
+    <li><strong>Likeness of sound:</strong> <a href="https://huggingface.co/docuracy/symphonym-v8">Symphonym v8</a> (S. Gadd, World Historical Gazetteer, CC BY 4.0), run with ONNX Runtime (MIT).</li>
+    <li><strong>Base maps:</strong> OpenStreetMap; National Library of Scotland.</li>
+  </ul>
+  <form method="dialog"><button>Close</button></form>
+</dialog>
+<script src="vendor/pmtiles.js"></script>
+<script type="module" src="app.js"></script>
+</body>
+</html>
