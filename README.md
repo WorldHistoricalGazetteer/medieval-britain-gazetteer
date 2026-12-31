@@ -1,6 +1,6 @@
 # Medieval Britain Gazetteer
 
-How the places of medieval Britain (England, Scotland and Wales) were spelt, and where they are: **<https://worldhistoricalgazetteer.github.io/medieval-britain-gazetteer-site/>**
+How the places of medieval Britain (England, Scotland and Wales) were spelt, and where they are: **<https://worldhistoricalgazetteer.github.io/medieval-britain-gazetteer/>**
 
 About 100,000 places and their old spellings, 604 to 1500, from Anglo-Saxon charters, Domesday Book, church and tax surveys, the rolls of kings and popes, court records, deeds, early maps and the English Place-Name Survey. Later sources, down to Lewis’s dictionaries of the 1840s, link them to their modern spellings.
 
